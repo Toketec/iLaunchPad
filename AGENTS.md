@@ -227,10 +227,9 @@ project-root/
 │   │       └── spec-001-功能名/     # 具体规格（编号+描述，cp _template 创建）
 │   │           ├── requirements.md
 │   │           └── ...
-│   └── sp-001-冲刺名/         # 具体冲刺（每次迭代一个完整容器，cp _template 创建）
+│   └── sp-001-冲刺名/         # 具体冲刺（每次迭代一个完整容器，cp _template 后删除 specs/_template）
 │       ├── docs/
 │       └── specs/
-│           ├── _template/
 │           ├── spec-001-前端用户登录/   # 前端独立规格
 │           └── spec-002-后端认证服务/   # 后端独立规格 → 可并行开发
 │
@@ -327,7 +326,7 @@ project-root/
 
 ## 八、迁移：现有项目引入 SSOT（Retrospec）
 
-按最新版模板将正文写清、引用直达的规则同步到现有目录指引，保留项目专属内容。迁移时把已明确的实现与验收事实补入待实施规格四文件，需要决策的内容交 Step 2/3 处理。
+按最新版模板将正文写清、引用直达的规则同步到现有目录指引，保留项目专属内容。迁移时把已明确的实现与验收事实补入待实施规格四文件，需要决策的内容交 Step 2/3 处理。重构路径不受升级路径的 C 类冻结与变更白名单限制，可为完成迁移与 Retrospec 修改或创建所有必要文件；升级路径的冻结规则不适用于重构。
 
 ### 8.1 Phase 0（30分钟）
 
@@ -351,6 +350,8 @@ mkdir -p assets/{interfaces,standards,manuals,archive}
 - 根目录 `AGENTS.md` / `CLAUDE.md` 按最新模板整文件替换前，脚本会将新旧差异写入临时的 `MIGRATION-REPORT.md`。检查其中被删除的内容：已在其他权威文档存在、已失效或属于旧框架的内容保持删除；仍有效且仅存于旧入口的项目信息，按语义归入对应权威位置
 
 ### 8.3 Phase 2: 为存量功能写 Retrospec（3 文件，无 plan.md）
+
+> **执行时机**：`migrate` 重构流程为 `介入 → 理解 → 保持 → 重构 → Retrospec`；本节的 Retrospec 只在重构完成后的最后一步按 CLI 收尾提示执行一次，不要在重构阶段提前重复执行。
 
 - `requirements.md`: 当前功能 + 边界 + 已知问题
 - `tasks.md`: 记录已存在的功能点
@@ -401,13 +402,14 @@ cd "项目名"
 ```bash
 # 人工确认开启下一冲刺后创建（NNN 为下一编号）
 cp -r sprints/_template sprints/sp-NNN-冲刺名
+rm -rf sprints/sp-NNN-冲刺名/specs/_template
 
 # 创建框架项目示例
 npx create-next-app@latest apps/my-app   # 前端（Next.js）
 spring init --dependencies=web,data-jpa businesses/my-service  # 后端（Spring Boot）
 
 # 创建新规格（在目标 sprint 内，编号递增）
-cp -r sprints/sp-NNN-冲刺名/specs/_template sprints/sp-NNN-冲刺名/specs/spec-XXX-功能名
+cp -r sprints/_template/specs/_template sprints/sp-NNN-冲刺名/specs/spec-XXX-功能名
 
 # 创建新 ADR（仅架构不变量变化时，单文件）
 cp architecture/adrs/_template.md "architecture/adrs/adr-$(date +%Y%m%d)-决策名.md"

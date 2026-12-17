@@ -29,7 +29,7 @@
 > [!IMPORTANT]
 > iLaunchPad 目前是开发预览版。核心功能已有可运行实现，但真实连续拖拽、登录启动和高刷新率表现仍有待完整验收。发布包采用本地签名，尚未进行 Developer ID 签名或 Apple 公证。
 
-> **SpecRocket 框架版本**：5.3.2
+> **SpecRocket 框架版本**：5.3.7
 > · [SpecRocket 项目](https://github.com/Toketec/SpecRocket)
 
 ## 为什么是 iLaunchPad
